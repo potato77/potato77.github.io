@@ -8,7 +8,7 @@ const grants = [{
   title:'典型***验证', id:null,
   category:'中央军委科学技术委员会项目', attribute:'国家级纵向课题',
   type:'纵向', role:'主持', lead:'戚煜华', year:'2024', period:'2024-03-01 至 2025-11-30',
-  state:null, total:null, share:null, partner:'待补充', card:'76210-41020042'
+  state:null, total:88.8, share:null, partner:'中央军委科学技术委员会', card:'76210-41020042'
 }];
 const amount=p=>p.total==null?'待补充':`${p.total} 万元`;
 const filters={role:'角色',attribute:'项目属性',state:'状态'};
