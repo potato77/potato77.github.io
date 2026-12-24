@@ -24,10 +24,10 @@ const grants = [{
   category:'技术开发', attribute:'企业横向课题',
   type:'横向', role:'主持', lead:'戚煜华', year:'2022', period:'2022-04-15 至 2024-04-15',
   state:null, total:150, share:null, partner:'成都铂贝科技有限公司', card:'76210-71010001'
-}];
+}].map(p=>({...p,state:p.state==='结题'?'结题':'在研'}));
 const amount=p=>p.total==null?'待补充':`${p.total} 万元`;
 const filters={role:'角色',attribute:'项目属性',state:'状态'};
-const options=key=>key==='attribute'?attributes:key==='role'?['主持','参与']:['在研','已结题','待确认'];
+const options=key=>key==='attribute'?attributes:key==='role'?['主持','参与']:['在研','结题'];
 const root=document.querySelector('#fundedProjects');
 root.innerHTML=`
   <form>${Object.entries(filters).map(([key,label])=>`<select name="${key}" aria-label="${label}"><option value="">全部${label}</option>${options(key).map(x=>`<option>${x}</option>`).join('')}</select>`).join('')}<button type="reset">重置</button></form>
@@ -40,13 +40,13 @@ function citation(p){
 }
 function render(){
   const selected=[...new FormData(form)];
-  const rows=grants.filter(p=>selected.every(([k,v])=>!v||(p[k]??'待确认')===v));
+  const rows=grants.filter(p=>selected.every(([k,v])=>!v||p[k]===v));
   const years=[...new Set(rows.map(p=>p.year))].sort().reverse();
   const count=v=>rows.filter(p=>p.role===v||p.state===v).length;
   const totals=rows.filter(p=>Number.isFinite(p.total));
   const known=rows.filter(p=>Number.isFinite(p.share));
   const sum=(key,value)=>known.reduce((s,p)=>s+(!key||p[key]===value?p.share:0),0);
-  root.querySelector('.overview span').textContent=`已录入 ${rows.length} 项　主持 ${count('主持')} 项 · 参与 ${count('参与')} 项`+(rows.some(p=>!p.state)?'':` · 在研 ${count('在研')} 项`);
+  root.querySelector('.overview span').textContent=`已录入 ${rows.length} 项　主持 ${count('主持')} 项 · 参与 ${count('参与')} 项 · 在研 ${count('在研')} 项 · 结题 ${count('结题')} 项`;
   budget.innerHTML=totals.length?`已填报项目金额合计 ${totals.reduce((s,p)=>s+p.total,0)} 万元（${totals.length}/${rows.length} 项）` : '';
   if(known.length) budget.innerHTML+=`<div>已填报本人负责经费 ${sum()} 万元（${known.length}/${rows.length} 项）</div>主持 ${sum('role','主持')}　参与 ${sum('role','参与')}　｜　纵向 ${sum('type','纵向')}　横向 ${sum('type','横向')}
     <div>各立项年度新增经费</div>${years.filter(y=>known.some(p=>p.year===y)).map(y=>`<div class="bar">${y}<i style="width:${100*sum('year',y)/(sum()||1)}%"></i>${sum('year',y)}</div>`).join('')}`;
