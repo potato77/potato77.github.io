@@ -10,6 +10,16 @@ const grants = [{
   type:'纵向', role:'主持', lead:'戚煜华', year:'2024', period:'2024-03-01 至 2025-11-30',
   state:null, total:88.8, share:null, partner:'中央军委科学技术委员会', card:'76210-41020042'
 },{
+  title:'xx地面***验证', id:null, noProjectId:true,
+  category:'横向合作项目', attribute:'国防横向课题',
+  type:'横向', role:'主持', lead:'戚煜华', year:'2022', period:'2022-11-01 至 2023-12-31',
+  state:null, total:10, share:null, partner:'待补充', card:'76210-75000051'
+},{
+  title:'基于深度强化学习的集群无人系统路径规划算法研究', id:'2021ZYA11010',
+  category:'高校产学研创新基金', attribute:'省部级纵向课题',
+  type:'纵向', role:'主持', lead:'戚煜华', year:'2022', period:'2022-07-01 至 2023-12-31',
+  state:null, total:10, share:null, source:'教育部高等学校科学研究发展中心', partner:'待补充', card:'76210-41050001'
+},{
   title:'面向集群无人系统的感知数据集采集与实验平台开发', id:null, noProjectId:true,
   category:'技术开发', attribute:'企业横向课题',
   type:'横向', role:'主持', lead:'戚煜华', year:'2022', period:'2022-04-15 至 2024-04-15',
@@ -26,7 +36,7 @@ root.innerHTML=`
 const form=root.querySelector('form'), budget=root.querySelector('#budget'), toggle=root.querySelector('.overview button');
 toggle.onclick=()=>{budget.hidden=!budget.hidden;toggle.setAttribute('aria-expanded',String(!budget.hidden))};
 function citation(p){
-  return [p.type==='横向'?p.partner:p.source,p.category,p.id,p.title,p.period,p.total==null?null:amount(p),p.role,p.state].filter(Boolean).join('，')+'。';
+  return [p.type==='横向'?p.partner:p.source,p.category,p.id,p.title,p.period,p.total==null?null:amount(p),p.role,p.state].filter(v=>v&&v!=='待补充').join('，')+'。';
 }
 function render(){
   const selected=[...new FormData(form)];
