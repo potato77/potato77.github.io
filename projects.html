@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css?v=nav-4" />
+    <link rel="stylesheet" href="funded.css?v=1" />
     <script>
       if (sessionStorage.getItem('projectsAccess') === 'granted') {
         document.documentElement.classList.replace('project-locked', 'project-unlocked');
@@ -73,15 +74,13 @@
 
       <div class="content">
         <header class="page-heading"><h1>科研项目 <small>Funded Projects</small></h1></header>
-        <div id="fundedProjects">
-          <p>主持科研项目 8 项，参与科研项目 12 项。</p>
-        </div>
+        <div id="fundedProjects"></div>
       </div>
     </main>
 
     <footer class="project-protected"><div class="footer-inner"><span>© <span id="year"></span> Yuhua Qi</span><a href="index.html">返回主页</a></div></footer>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-    <script src="project-access.js?v=2"></script>
+    <script src="project-access.js?v=3"></script>
     <script src="script.js?v=20261028-1"></script>
   </body>
 </html>

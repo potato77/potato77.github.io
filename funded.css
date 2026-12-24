@@ -1,0 +1,25 @@
+.content .page-heading{margin-bottom:0;padding:0;border:0}
+#fundedProjects{font-size:.84rem;line-height:1.75;font-variant-numeric:tabular-nums}
+#fundedProjects dt,#fundedProjects [role=status]{color:#686f73;font-size:.79rem}
+#fundedProjects form,#fundedProjects .overview{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+#fundedProjects form{margin:18px 0 12px;gap:9px}
+#fundedProjects select{background:white;border:1px solid #d8dddf;color:var(--text);padding:6px 9px;border-radius:3px;font:inherit;cursor:pointer}
+#fundedProjects button{font:inherit;font-weight:500;color:var(--link-dark);border:0;background:none;padding:4px 0;margin-right:18px;cursor:pointer}
+#fundedProjects button:hover{text-decoration:underline}
+#fundedProjects [aria-expanded]::after{content:' ▾'}
+#fundedProjects [aria-expanded=true]::after{content:' ▴'}
+#fundedProjects .overview{justify-content:space-between}
+#fundedProjects .overview button{margin:0}
+#fundedProjects #budget,#fundedProjects dl{background:var(--soft);padding:14px 18px;margin:10px 0 0;font-size:.8rem}
+#budget>div:first-of-type{margin-top:8px;font-weight:600}
+#budget .bar{display:grid;grid-template-columns:43px minmax(0,350px) 40px;gap:10px;align-items:center}
+#budget i{height:6px;background:#588895}
+#fundedProjects h2{font-size:1.32rem;margin:24px 0 0;padding-bottom:7px;border-bottom:1px solid #b8c0c3}
+#fundedProjects article{padding:15px 0 8px}
+#fundedProjects article+article{border-top:1px solid var(--line);margin-top:5px}
+#fundedProjects h3{font-size:1.02rem;line-height:1.55;color:var(--heading);margin:0 0 4px}
+
+#fundedProjects strong{color:var(--heading)}
+#fundedProjects dl:not([hidden]){display:grid;grid-template-columns:7em 1fr;gap:4px 10px}
+#fundedProjects dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:560px){#fundedProjects select{width:calc(50% - 5px)}#fundedProjects .overview{display:block}#fundedProjects .overview button{display:block}}

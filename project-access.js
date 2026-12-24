@@ -2,24 +2,19 @@ const accessForm = document.querySelector('#projectAccessForm');
 const passwordInput = document.querySelector('#projectPassword');
 const accessError = document.querySelector('#projectAccessError');
 
-async function previewLocalProjects() {
-  if (!['127.0.0.1', 'localhost'].includes(location.hostname)) return;
-  const container = document.querySelector('#fundedProjects');
-  try {
-    const response = await fetch('funded-projects.local.html', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Missing local draft');
-    container.innerHTML = await response.text();
-  } catch {
-    container.textContent = '本地科研项目草稿未加载，请检查预览文件。';
-  }
+function loadProjects() {
+  const script = document.createElement('script');
+  script.src = 'funded.js?v=1';
+  script.onerror = () => { document.querySelector('#fundedProjects').textContent = '项目加载失败，请刷新页面。'; };
+  document.body.append(script);
 }
 
-if (document.documentElement.classList.contains('project-unlocked')) previewLocalProjects();
+if (document.documentElement.classList.contains('project-unlocked')) loadProjects();
 
 function unlockProjects() {
   sessionStorage.setItem('projectsAccess', 'granted');
   document.documentElement.classList.replace('project-locked', 'project-unlocked');
-  previewLocalProjects();
+  loadProjects();
   document.querySelector('.project-protected a, .project-protected button')?.focus();
 }
 

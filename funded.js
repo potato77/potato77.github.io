@@ -1,0 +1,54 @@
+const attributes=['国家级纵向课题','省部级纵向课题','市级纵向课题','国防横向课题','企业横向课题','其他课题'];
+const grants = [{
+  title:'面向退化场景的多机器人协同SLAM算法研究', id:'2025A04J4332',
+  source:'广州市科学技术局', category:'广州市科技计划项目', attribute:'市级纵向课题',
+  type:'纵向', role:'主持', lead:'戚煜华', year:'2025', period:'2025-01-01 至 2026-12-31',
+  state:null, total:null, share:null, partner:'待补充', card:'不公开'
+}];
+const amount=p=>p.total==null?'待补充':`${p.total} 万元`;
+const filters={role:'角色',attribute:'项目属性',state:'状态'};
+const options=key=>key==='attribute'?attributes:key==='role'?['主持','参与']:['在研','已结题','待确认'];
+const root=document.querySelector('#fundedProjects');
+root.innerHTML=`
+  <form>${Object.entries(filters).map(([key,label])=>`<select name="${key}" aria-label="${label}"><option value="">全部${label}</option>${options(key).map(x=>`<option>${x}</option>`).join('')}</select>`).join('')}<button type="reset">重置</button></form>
+  <div class="overview"><span aria-live="polite"></span><button aria-expanded="false" aria-controls="budget">经费统计</button></div>
+  <div id="budget" hidden></div><div id="entries"></div>`;
+const form=root.querySelector('form'), budget=root.querySelector('#budget'), toggle=root.querySelector('.overview button');
+toggle.onclick=()=>{budget.hidden=!budget.hidden;toggle.setAttribute('aria-expanded',String(!budget.hidden))};
+function citation(p){
+  return [p.source,p.category,p.id,p.title,p.period,p.total==null?null:amount(p),p.role,p.state].filter(Boolean).join('，')+'。';
+}
+function render(){
+  const selected=[...new FormData(form)];
+  const rows=grants.filter(p=>selected.every(([k,v])=>!v||(p[k]??'待确认')===v));
+  const years=[...new Set(rows.map(p=>p.year))].sort().reverse();
+  const count=v=>rows.filter(p=>p.role===v||p.state===v).length;
+  const known=rows.filter(p=>Number.isFinite(p.share));
+  const sum=(key,value)=>known.reduce((s,p)=>s+(!key||p[key]===value?p.share:0),0);
+  root.querySelector('.overview span').textContent=`已录入 ${rows.length} 项　主持 ${count('主持')} 项 · 参与 ${count('参与')} 项`+(rows.some(p=>!p.state)?'':` · 在研 ${count('在研')} 项`);
+  budget.innerHTML=known.length?`已填报本人负责经费 ${sum()} 万元（${known.length}/${rows.length} 项）<br>主持 ${sum('role','主持')}　参与 ${sum('role','参与')}　｜　纵向 ${sum('type','纵向')}　横向 ${sum('type','横向')}
+    <div>各立项年度新增经费</div>${years.filter(y=>known.some(p=>p.year===y)).map(y=>`<div class="bar">${y}<i style="width:${100*sum('year',y)/(sum()||1)}%"></i>${sum('year',y)}</div>`).join('')}`:'暂无可统计的经费数据。';
+  root.querySelector('#entries').innerHTML=years.map(y=>`<h2>${y}</h2>${rows.filter(p=>p.year===y).map(p=>`<article>
+    <h3>${p.title}</h3><div>${p.category} · ${p.attribute.slice(0,-2)} · <strong>${p.role}</strong>${p.state?' · '+p.state:''} · ${p.total==null?'金额待补充':amount(p)}</div>
+    <button aria-expanded="false" aria-controls="${p.id}">Info</button><button class="copy">复制引用</button><span role="status"></span>
+    <dl id="${p.id}" hidden>${Object.entries({'合作单位':p.partner,'立项年度':p.year,'项目周期':p.period,'项目金额':amount(p),'项目负责人':p.lead,'项目属性':p.attribute,'经费卡号':p.card,'引用预览':citation(p)}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    </article>`).join('')}`).join('')||'<p>没有符合条件的项目，请调整筛选或点击重置。</p>';
+  root.querySelectorAll('article').forEach(article=>{
+    const panel=article.querySelector('dl'),info=article.querySelector('button');
+    info.onclick=()=>{panel.hidden=!panel.hidden;info.setAttribute('aria-expanded',String(!panel.hidden))};
+    article.querySelector('.copy').onclick=async()=>{
+      const status=article.querySelector('[role=status]');
+      try{await navigator.clipboard.writeText(panel.lastElementChild.textContent);status.textContent='已复制'}
+      catch{if(panel.hidden)info.click();status.textContent='请手动复制下方引用'}
+    };
+  });
+}
+form.onchange=render;
+form.onreset=()=>requestAnimationFrame(render);
+render();
+if (['localhost','127.0.0.1'].includes(location.hostname)) {
+  fetch('project-cards.local.json',{cache:'no-store'}).then(r=>r.json()).then(cards=>{
+    for (const p of grants) if (/^\d+-\d+$/.test(cards[p.id])) p.card=cards[p.id];
+    render();
+  }).catch(()=>{});
+}
