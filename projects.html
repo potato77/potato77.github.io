@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="戚煜华团队的开源项目与数据集。" />
+    <meta name="description" content="戚煜华主持和参与的科研项目。" />
     <meta name="theme-color" content="#ffffff" />
-    <title>项目 | 戚煜华 Yuhua Qi</title>
+    <title>科研项目 | 戚煜华 Yuhua Qi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261028-1" />
+    <link rel="stylesheet" href="styles.css?v=projects-2" />
     <script>
       if (sessionStorage.getItem('projectsAccess') === 'granted') {
         document.documentElement.classList.replace('project-locked', 'project-unlocked');
@@ -26,7 +26,7 @@
           <a href="patents.html">专利</a>
           <a href="honors.html">荣誉</a>
           <a href="student-awards.html">学生获奖</a>
-          <a class="active" href="projects.html" aria-current="page">项目</a>
+          <a href="research.html">研究项目</a><a class="active" href="projects.html" aria-current="page">科研项目</a>
           <a href="join.html">招生</a>
         </nav>
         <button class="menu-button" id="menuButton" type="button" aria-label="打开导航" aria-expanded="false"><i data-lucide="menu"></i></button>
@@ -35,13 +35,13 @@
 
     <nav class="mobile-nav" id="mobileNav" aria-hidden="true">
       <a href="index.html#about">简介</a><a href="publications.html">论文</a><a href="patents.html">专利</a><a href="honors.html">荣誉</a><a href="student-awards.html">学生获奖</a>
-      <a class="active" href="projects.html" aria-current="page">项目</a><a href="join.html">招生</a>
+      <a href="research.html">研究项目</a><a class="active" href="projects.html" aria-current="page">科研项目</a><a href="join.html">招生</a>
     </nav>
 
     <main class="access-shell project-access" aria-labelledby="accessTitle">
       <form class="access-form" id="projectAccessForm">
         <i data-lucide="lock-keyhole" aria-hidden="true"></i>
-        <h1 id="accessTitle">项目页面</h1>
+        <h1 id="accessTitle">科研项目</h1>
         <p>请输入访问密码</p>
         <label class="sr-only" for="projectPassword">访问密码</label>
         <div class="access-input-row">
@@ -72,22 +72,16 @@
       </aside>
 
       <div class="content">
-        <header class="page-heading"><h1>开源项目 <small>Projects &amp; Datasets</small></h1></header>
-        <div class="projects-grid">
-          <article>
-            <img src="assets/swarm-robots.jpg" alt="集群无人车实验平台" />
-            <div><h3>GEODE Dataset</h3><p>面向多样化退化场景的异构 LiDAR 定位数据集。</p><a href="https://github.com/PengYu-Team/GEODE_dataset" target="_blank" rel="noreferrer">GitHub <i data-lucide="arrow-up-right"></i></a></div>
-          </article>
-          <article><div><h3>S3E</h3><p>室内外多机器人、多模态协同 SLAM 数据集。</p><a href="https://github.com/DapengFeng/S3E" target="_blank" rel="noreferrer">GitHub <i data-lucide="arrow-up-right"></i></a></div></article>
-          <article><div><h3>DCL-SLAM</h3><p>面向机器人集群的分布式协同激光 SLAM 框架。</p><a href="https://github.com/PengYu-Team/DCL-SLAM" target="_blank" rel="noreferrer">GitHub <i data-lucide="arrow-up-right"></i></a></div></article>
-          <article><div><h3>Prometheus</h3><p>面向自主无人机的开源软件与开发框架。</p><a href="https://github.com/amov-lab/Prometheus" target="_blank" rel="noreferrer">GitHub <i data-lucide="arrow-up-right"></i></a></div></article>
+        <header class="page-heading"><h1>科研项目 <small>Funded Projects</small></h1></header>
+        <div id="fundedProjects">
+          <p>主持科研项目 8 项，参与科研项目 12 项。</p>
         </div>
       </div>
     </main>
 
     <footer class="project-protected"><div class="footer-inner"><span>© <span id="year"></span> Yuhua Qi</span><a href="index.html">返回主页</a></div></footer>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-    <script src="project-access.js?v=20261016-1"></script>
+    <script src="project-access.js?v=2"></script>
     <script src="script.js?v=20261028-1"></script>
   </body>
 </html>
