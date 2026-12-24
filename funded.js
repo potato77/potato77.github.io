@@ -3,7 +3,12 @@ const grants = [{
   title:'面向退化场景的多机器人协同SLAM算法研究', id:'2025A04J4332',
   source:'广州市科学技术局', category:'广州市科技计划项目', attribute:'市级纵向课题',
   type:'纵向', role:'主持', lead:'戚煜华', year:'2025', period:'2025-01-01 至 2026-12-31',
-  state:null, total:null, share:null, partner:'待补充', card:'不公开'
+  state:null, total:5, share:null, partner:'广州市科技局', card:'76210-42050005'
+},{
+  title:'典型***验证', id:null,
+  category:'中央军委科学技术委员会项目', attribute:'国家级纵向课题',
+  type:'纵向', role:'主持', lead:'戚煜华', year:'2024', period:'2024-03-01 至 2025-11-30',
+  state:null, total:null, share:null, partner:'待补充', card:'76210-41020042'
 }];
 const amount=p=>p.total==null?'待补充':`${p.total} 万元`;
 const filters={role:'角色',attribute:'项目属性',state:'状态'};
@@ -23,15 +28,18 @@ function render(){
   const rows=grants.filter(p=>selected.every(([k,v])=>!v||(p[k]??'待确认')===v));
   const years=[...new Set(rows.map(p=>p.year))].sort().reverse();
   const count=v=>rows.filter(p=>p.role===v||p.state===v).length;
+  const totals=rows.filter(p=>Number.isFinite(p.total));
   const known=rows.filter(p=>Number.isFinite(p.share));
   const sum=(key,value)=>known.reduce((s,p)=>s+(!key||p[key]===value?p.share:0),0);
   root.querySelector('.overview span').textContent=`已录入 ${rows.length} 项　主持 ${count('主持')} 项 · 参与 ${count('参与')} 项`+(rows.some(p=>!p.state)?'':` · 在研 ${count('在研')} 项`);
-  budget.innerHTML=known.length?`已填报本人负责经费 ${sum()} 万元（${known.length}/${rows.length} 项）<br>主持 ${sum('role','主持')}　参与 ${sum('role','参与')}　｜　纵向 ${sum('type','纵向')}　横向 ${sum('type','横向')}
-    <div>各立项年度新增经费</div>${years.filter(y=>known.some(p=>p.year===y)).map(y=>`<div class="bar">${y}<i style="width:${100*sum('year',y)/(sum()||1)}%"></i>${sum('year',y)}</div>`).join('')}`:'暂无可统计的经费数据。';
+  budget.innerHTML=totals.length?`已填报项目金额合计 ${totals.reduce((s,p)=>s+p.total,0)} 万元（${totals.length}/${rows.length} 项）` : '';
+  if(known.length) budget.innerHTML+=`<div>已填报本人负责经费 ${sum()} 万元（${known.length}/${rows.length} 项）</div>主持 ${sum('role','主持')}　参与 ${sum('role','参与')}　｜　纵向 ${sum('type','纵向')}　横向 ${sum('type','横向')}
+    <div>各立项年度新增经费</div>${years.filter(y=>known.some(p=>p.year===y)).map(y=>`<div class="bar">${y}<i style="width:${100*sum('year',y)/(sum()||1)}%"></i>${sum('year',y)}</div>`).join('')}`;
+  if(!budget.innerHTML) budget.textContent='暂无可统计的经费数据。';
   root.querySelector('#entries').innerHTML=years.map(y=>`<h2>${y}</h2>${rows.filter(p=>p.year===y).map(p=>`<article>
     <h3>${p.title}</h3><div>${p.category} · ${p.attribute.slice(0,-2)} · <strong>${p.role}</strong>${p.state?' · '+p.state:''} · ${p.total==null?'金额待补充':amount(p)}</div>
-    <button aria-expanded="false" aria-controls="${p.id}">Info</button><button class="copy">复制引用</button><span role="status"></span>
-    <dl id="${p.id}" hidden>${Object.entries({'合作单位':p.partner,'立项年度':p.year,'项目周期':p.period,'项目金额':amount(p),'项目负责人':p.lead,'项目属性':p.attribute,'经费卡号':p.card,'引用预览':citation(p)}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    <button aria-expanded="false" aria-controls="grant-${grants.indexOf(p)}">Info</button><button class="copy">复制引用</button><span role="status"></span>
+    <dl id="grant-${grants.indexOf(p)}" hidden>${Object.entries({'合作单位':p.partner,'计划编号':p.id||'待补充','立项年度':p.year,'项目周期':p.period,'项目金额':amount(p),'项目负责人':p.lead,'项目属性':p.attribute,'经费卡号':p.card,'引用预览':citation(p)}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     </article>`).join('')}`).join('')||'<p>没有符合条件的项目，请调整筛选或点击重置。</p>';
   root.querySelectorAll('article').forEach(article=>{
     const panel=article.querySelector('dl'),info=article.querySelector('button');
@@ -46,9 +54,3 @@ function render(){
 form.onchange=render;
 form.onreset=()=>requestAnimationFrame(render);
 render();
-if (['localhost','127.0.0.1'].includes(location.hostname)) {
-  fetch('project-cards.local.json',{cache:'no-store'}).then(r=>r.json()).then(cards=>{
-    for (const p of grants) if (/^\d+-\d+$/.test(cards[p.id])) p.card=cards[p.id];
-    render();
-  }).catch(()=>{});
-}
