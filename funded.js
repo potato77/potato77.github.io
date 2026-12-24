@@ -9,10 +9,15 @@ const grants = [{
   category:'中央军委科学技术委员会项目', attribute:'国家级纵向课题',
   type:'纵向', role:'主持', lead:'戚煜华', year:'2024', period:'2024-03-01 至 2025-11-30',
   state:null, total:88.8, share:null, partner:'中央军委科学技术委员会', card:'76210-41020042'
+},{
+  title:'面向集群无人系统的感知数据集采集与实验平台开发', id:'HT-99982022-0164',
+  category:'技术开发', attribute:'企业横向课题',
+  type:'横向', role:'主持', lead:'戚煜华', year:'2022', period:'2022-04-15 至 2024-04-15',
+  state:'已结转', total:150, share:null, partner:'成都铂贝科技有限公司', card:'76210-71010001'
 }];
 const amount=p=>p.total==null?'待补充':`${p.total} 万元`;
 const filters={role:'角色',attribute:'项目属性',state:'状态'};
-const options=key=>key==='attribute'?attributes:key==='role'?['主持','参与']:['在研','已结题','待确认'];
+const options=key=>key==='attribute'?attributes:key==='role'?['主持','参与']:['在研','已结题','已结转','待确认'];
 const root=document.querySelector('#fundedProjects');
 root.innerHTML=`
   <form>${Object.entries(filters).map(([key,label])=>`<select name="${key}" aria-label="${label}"><option value="">全部${label}</option>${options(key).map(x=>`<option>${x}</option>`).join('')}</select>`).join('')}<button type="reset">重置</button></form>
@@ -21,7 +26,7 @@ root.innerHTML=`
 const form=root.querySelector('form'), budget=root.querySelector('#budget'), toggle=root.querySelector('.overview button');
 toggle.onclick=()=>{budget.hidden=!budget.hidden;toggle.setAttribute('aria-expanded',String(!budget.hidden))};
 function citation(p){
-  return [p.source,p.category,p.id,p.title,p.period,p.total==null?null:amount(p),p.role,p.state].filter(Boolean).join('，')+'。';
+  return [p.type==='横向'?p.partner:p.source,p.category,p.id,p.title,p.period,p.total==null?null:amount(p),p.role,p.state].filter(Boolean).join('，')+'。';
 }
 function render(){
   const selected=[...new FormData(form)];
@@ -39,7 +44,7 @@ function render(){
   root.querySelector('#entries').innerHTML=years.map(y=>`<h2>${y}</h2>${rows.filter(p=>p.year===y).map(p=>`<article>
     <h3>${p.title}</h3><div>${p.category} · ${p.attribute.slice(0,-2)} · <strong>${p.role}</strong>${p.state?' · '+p.state:''} · ${p.total==null?'金额待补充':amount(p)}</div>
     <button aria-expanded="false" aria-controls="grant-${grants.indexOf(p)}">Info</button><button class="copy">复制引用</button><span role="status"></span>
-    <dl id="grant-${grants.indexOf(p)}" hidden>${Object.entries({'合作单位':p.partner,'计划编号':p.id||'待补充','立项年度':p.year,'项目周期':p.period,'项目金额':amount(p),'项目负责人':p.lead,'项目属性':p.attribute,'经费卡号':p.card,'引用预览':citation(p)}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    <dl id="grant-${grants.indexOf(p)}" hidden>${Object.entries({'合作单位':p.partner,[p.type==='横向'?'合同号':'计划编号']:p.id||'待补充','立项年度':p.year,'项目周期':p.period,'项目金额':amount(p),'项目负责人':p.lead,'项目属性':p.attribute,'经费卡号':p.card,'引用预览':citation(p)}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     </article>`).join('')}`).join('')||'<p>没有符合条件的项目，请调整筛选或点击重置。</p>';
   root.querySelectorAll('article').forEach(article=>{
     const panel=article.querySelector('dl'),info=article.querySelector('button');
