@@ -4,7 +4,7 @@ const accessError = document.querySelector('#projectAccessError');
 
 function loadProjects() {
   const script = document.createElement('script');
-  script.src = 'funded.js?v=8';
+  script.src = 'funded.js?v=9';
   script.onerror = () => { document.querySelector('#fundedProjects').textContent = '项目加载失败，请刷新页面。'; };
   document.body.append(script);
 }

@@ -1,6 +1,6 @@
 const attributes=['国家级纵向课题','省部级纵向课题','市级纵向课题','国防横向课题','企业横向课题','其他课题'];
 const grants = [{
-  title:'退化***研究', id:'CEPNT2023B06', category:'横向合作项目', attribute:'省部级纵向课题',
+  title:'退化***研究', id:'CEPNT2023B06', attribute:'省部级纵向课题',
   type:'纵向', role:'主持', lead:'戚煜华', year:'2025', period:'2025-02-01 至 2026-02-01',
   total:5, partner:'待补充', card:'76210-75000080'
 },{
@@ -41,7 +41,7 @@ const grants = [{
   title:'应用于空地集群无人系统的分布式同时定位与建图方法研究', id:'22qntd1601',
   source:'中山大学', category:'高校基本科研业务费青年教师培育项目', attribute:'其他课题', label:'校级纵向',
   type:'纵向', role:'主持', lead:'戚煜华', year:'2022', period:'2022-01-01 至 2022-12-31',
-  total:null, partner:'待补充', card:'76210-31610004'
+  total:4.75, partner:'待补充', card:'76210-31610004'
 },{
   title:'空地无人***平台', id:null, noProjectId:true, category:'横向合作项目', attribute:'国防横向课题',
   type:'横向', role:'主持', lead:'戚煜华', year:'2021', period:'2021-02-26 至 2021-08-26',
@@ -58,7 +58,7 @@ root.innerHTML=`
 const form=root.querySelector('form'), budget=root.querySelector('#budget'), toggle=root.querySelector('.overview button');
 toggle.onclick=()=>{budget.hidden=!budget.hidden;toggle.setAttribute('aria-expanded',String(!budget.hidden))};
 function citation(p){
-  return [p.type==='横向'?p.partner:p.source,p.category,p.id,p.title,p.period,p.total==null?null:amount(p),p.role,p.state].filter(v=>v&&v!=='待补充').join('，')+'。';
+  return [p.type==='横向'?p.partner:p.source,p.category||p.attribute,p.id,p.title,p.period,p.total==null?null:amount(p),p.role,p.state].filter(v=>v&&v!=='待补充').join('，')+'。';
 }
 function render(){
   const selected=[...new FormData(form)];
@@ -74,7 +74,7 @@ function render(){
     <div>各立项年度新增经费</div>${years.filter(y=>known.some(p=>p.year===y)).map(y=>`<div class="bar">${y}<i style="width:${100*sum('year',y)/(sum()||1)}%"></i>${sum('year',y)}</div>`).join('')}`;
   if(!budget.innerHTML) budget.textContent='暂无可统计的经费数据。';
   root.querySelector('#entries').innerHTML=years.map(y=>`<h2>${y}</h2>${rows.filter(p=>p.year===y).map(p=>`<article>
-    <h3>${p.title}</h3><div>${p.category} · ${p.label||p.attribute.slice(0,-2)} · <strong>${p.role}</strong>${p.state?' · '+p.state:''} · ${p.total==null?'金额待补充':amount(p)}</div>
+    <h3>${p.title}</h3><div>${p.category?p.category+' · ':''}${p.label||p.attribute.slice(0,-2)} · <strong>${p.role}</strong>${p.state?' · '+p.state:''} · ${p.total==null?'金额待补充':amount(p)}</div>
     <button aria-expanded="false" aria-controls="grant-${grants.indexOf(p)}">Info</button><button class="copy">复制引用</button><span role="status"></span>
     <dl id="grant-${grants.indexOf(p)}" hidden>${Object.entries({'合作单位':p.partner,[p.type==='横向'?'立项编号':'计划编号']:p.noProjectId?'无':p.id||'待补充','立项年度':p.year,'项目周期':p.period,'项目金额':amount(p),'项目负责人':p.lead,'项目属性':p.attribute,'经费卡号':p.card,'引用预览':citation(p)}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     </article>`).join('')}`).join('')||'<p>没有符合条件的项目，请调整筛选或点击重置。</p>';
