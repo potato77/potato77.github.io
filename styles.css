@@ -209,6 +209,11 @@ body:has(#viewer[open]) { overflow:hidden; }
 .access-input-row button:hover { background: #194f5d; }
 .access-form .access-error { min-height: 24px; margin: 8px 0 0; color: #a33d35; font-size: .76rem; }
 
+.student-roster { width:100%; border-collapse:collapse; text-align:left; font-size:clamp(.8rem,2vw,.9rem); }
+.student-roster :is(th,td) { padding:9px 2px; border-bottom:1px solid var(--line); }
+.student-roster th { color:var(--muted); font-weight:500; }
+.student-roster td:first-child { color:var(--heading); font-weight:600; }
+.student-roster tr:last-child td { border:0; }
 .course-list { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left; font-size:.9rem; }
 .course-list :is(th,td) { padding:9px 2px; overflow-wrap:anywhere; }
 .course-list th { font-weight:500; color:var(--muted); font-size:.83rem; border-bottom:1px solid var(--line); }
