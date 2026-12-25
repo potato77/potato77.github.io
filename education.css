@@ -1,0 +1,34 @@
+.education { line-height: 1.9; }
+.education .page-heading h1 { font-size: clamp(1.42rem, 3vw, 2rem); text-wrap: balance; }
+.education .page-heading p { margin: 6px 0 16px; color: var(--link-dark); }
+.education nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: .92rem; }
+.education h2 { font-size: clamp(1.18rem, 2vw, 1.4rem); text-wrap: balance; line-height: 1.55; margin-bottom: 16px; }
+.education h3 { margin: 22px 0 6px; font-size: 1.03rem; color: var(--heading); }
+.education blockquote { margin: 20px 0; border-left: 3px solid var(--link); padding: 5px 0 5px 18px; color: var(--link-dark); }
+.education blockquote p:last-child { margin-bottom: 0; }
+.education ul { padding-left: 1.3em; }
+.education li { margin: 10px 0; }
+.education li::marker { color: var(--link); }
+.education table { width: 100%; border-collapse: collapse; text-align: left; font-size: .94rem; line-height: 1.75; }
+.education :is(th,td) { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.education th { background: var(--soft); }
+.education td:not(:last-child) { width: 24%; }
+.edu-table { margin: 16px 0 22px; }
+.education .versions { display: inline-flex; gap: 0; border: 1px solid var(--link-dark); border-radius: 5px; }
+.education .versions a { padding: 5px 22px; color: var(--link-dark); scroll-margin-top: 104px; }
+.education .versions a:focus-visible { outline-offset: 4px; }
+.education .full-text nav { margin-bottom: 24px; }
+.education > nav { margin-top: 32px; }
+@supports selector(:has(*)) {
+  .education:not(:has(#full:target, .full-text :target)) :is(.full-text,.read-brief),
+  .education:has(#full:target, .full-text :target) :is(#summary,.read-full) { display: none; }
+  .education:not(:has(#full:target, .full-text :target)) #brief,
+  .education:has(#full:target, .full-text :target) #full { background: var(--link-dark); color: white; }
+}
+.education hr { border: 0; border-top: 1px solid var(--line); }
+@media (max-width: 560px), (min-width:781px) and (max-width:900px) {
+  .education :is(th,td) { padding: 8px 5px; }
+  .education table { font-size: .86rem; }
+  .education td:not(:last-child) { width: 26%; }
+  .education nav { gap: 4px 12px; font-size: .85rem; }
+}
