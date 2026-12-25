@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=courses-1" />
+    <link rel="stylesheet" href="styles.css?v=courses-2" />
   </head>
   <body>
     <header class="site-header" id="top">
@@ -68,28 +68,39 @@
       </aside>
 
       <div class="content">
-        <header class="page-heading"><h1>课程 <small>Courses</small></h1></header>
+        <header class="page-heading">
+          <h1>课程 <small>Courses</small></h1>
+          <p id="course-count"></p>
+        </header>
         <section>
           <h2>本科生课程 <small>Undergraduate</small></h2>
           <table class="course-list" aria-label="本科生课程">
-            <thead><tr><th scope="col">编号</th><th scope="col">课程名称</th><th scope="col">学分</th><th scope="col">课时</th><th scope="col">属性</th></tr></thead>
-            <tbody><tr><td>SE359</td><td>机器人设计与实践</td><td>2</td><td>54</td><td>专业选修</td></tr></tbody>
+            <thead><tr><th scope="col">学期</th><th scope="col">编号</th><th scope="col">课程名称</th><th scope="col">学分</th><th scope="col">课时</th><th scope="col">属性</th></tr></thead>
+            <tbody>
+              <tr data-planned><td>2027 年春<br><small>拟开设</small></td><td>SE359</td><td>机器人设计与实践</td><td>2</td><td>54</td><td>专业选修</td></tr>
+            </tbody>
           </table>
         </section>
         <section id="graduate">
           <h2>研究生课程 <small>Graduate</small></h2>
           <table class="course-list" aria-label="研究生课程">
-            <thead><tr><th scope="col">编号</th><th scope="col">课程名称</th><th scope="col">学分</th><th scope="col">课时</th><th scope="col">属性</th></tr></thead>
-            <tbody><tr><td>—</td><td>论文规范与论文写作</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+            <thead><tr><th scope="col">学期</th><th scope="col">编号</th><th scope="col">课程名称</th><th scope="col">学分</th><th scope="col">课时</th><th scope="col">属性</th></tr></thead>
+            <tbody>
+              <tr><td>2023 年秋</td><td>—</td><td>论文规范与论文写作</td><td>—</td><td>承担 2</td><td>—</td></tr>
+              <tr><td>2022 年秋</td><td>—</td><td>论文规范与论文写作</td><td>—</td><td>承担 2</td><td>—</td></tr>
+            </tbody>
           </table>
         </section>
         <section>
-          <h2>第二课堂</h2>
-          <table class="course-list" aria-label="第二课堂">
-            <thead><tr><th scope="col">编号</th><th scope="col">课程名称</th><th scope="col">学分</th><th scope="col">课时</th><th scope="col">属性</th></tr></thead>
-            <tbody><tr><td>—</td><td>AI 机器狗设计与制作</td><td>—</td><td>—</td><td>非学分</td></tr></tbody>
-          </table>
+          <h2>第二课堂 <small>非学分</small></h2>
+          <div class="timeline">
+            <div><time>2026 年秋</time><p><strong>AI 机器狗设计与制作</strong><br>中山大学机器人协会 · 六次基础培训。首场有来自全校 46 个学院的 200 余名学生参加。</p></div>
+          </div>
         </section>
+        <script>
+          const taught = document.querySelectorAll('.course-list tbody tr:not([data-planned])');
+          document.getElementById('course-count').textContent = '已授课 ' + taught.length + ' 次（每门课每学期计 1 次，不含第二课堂）';
+        </script>
       </div>
     </main>
 
