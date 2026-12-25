@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=nav-5" />
+    <link rel="stylesheet" href="styles.css?v=courses-1" />
   </head>
   <body>
     <header class="site-header" id="top">
@@ -69,20 +69,26 @@
 
       <div class="content">
         <header class="page-heading"><h1>课程 <small>Courses</small></h1></header>
-        <section><h2>本科生课程 <small>Undergraduate</small></h2>
-          <div class="timeline">
-            <div><time>2027 年春 · 拟开设</time><p><strong>SE359　机器人设计与实践</strong><br>信息工程专业大三 · 专业选修 · 2 学分 · 54 学时（理论 18，实践 36）<br>课程负责人：戚煜华<br>从 ROS 仿真中的小车控制出发，逐步完成运动建模、定位与建图、路径规划和视觉识别，最后分组完成系统集成与答辩。<br><a href="https://www.wolai.com/sysu-pengyu/nofUHwwQUnWM4pqVSLsLUR">课程资料</a>　<a href="https://www.wolai.com/sysu-pengyu/5ctATvnprvBgm6PhsSGxry">第一章讲义</a></p></div>
-          </div>
+        <section>
+          <h2>本科生课程 <small>Undergraduate</small></h2>
+          <table class="course-list" aria-label="本科生课程">
+            <thead><tr><th scope="col">编号</th><th scope="col">课程名称</th><th scope="col">学分</th><th scope="col">课时</th><th scope="col">属性</th></tr></thead>
+            <tbody><tr><td>SE359</td><td>机器人设计与实践</td><td>2</td><td>54</td><td>专业选修</td></tr></tbody>
+          </table>
         </section>
-        <section id="graduate"><h2>研究生课程 <small>Graduate</small></h2>
-          <div class="timeline">
-            <div><time>2022、2023 年秋</time><p><strong>论文规范与论文写作</strong><br>中山大学系统科学与工程学院 · 每学期承担 2 学时</p></div>
-          </div>
+        <section id="graduate">
+          <h2>研究生课程 <small>Graduate</small></h2>
+          <table class="course-list" aria-label="研究生课程">
+            <thead><tr><th scope="col">编号</th><th scope="col">课程名称</th><th scope="col">学分</th><th scope="col">课时</th><th scope="col">属性</th></tr></thead>
+            <tbody><tr><td>—</td><td>论文规范与论文写作</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+          </table>
         </section>
-        <section><h2>第二课堂 <small>非学分</small></h2>
-          <div class="timeline">
-            <div><time>2026 年秋</time><p><strong>AI 机器狗设计与制作</strong><br>中山大学机器人协会 · 六次基础培训。首场有来自全校 46 个学院的 200 余名学生参加。</p></div>
-          </div>
+        <section>
+          <h2>第二课堂</h2>
+          <table class="course-list" aria-label="第二课堂">
+            <thead><tr><th scope="col">编号</th><th scope="col">课程名称</th><th scope="col">学分</th><th scope="col">课时</th><th scope="col">属性</th></tr></thead>
+            <tbody><tr><td>—</td><td>AI 机器狗设计与制作</td><td>—</td><td>—</td><td>非学分</td></tr></tbody>
+          </table>
         </section>
       </div>
     </main>
