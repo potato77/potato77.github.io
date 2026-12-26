@@ -17,7 +17,6 @@
 .education .versions { display: inline-flex; gap: 0; border: 1px solid var(--link-dark); border-radius: 5px; }
 .education .versions a { padding: 5px 22px; color: var(--link-dark); scroll-margin-top: 104px; }
 .education .versions a:focus-visible { outline-offset: 4px; }
-.education .full-text nav { margin-bottom: 24px; }
 .education > nav { margin-top: 32px; }
 @supports selector(:has(*)) {
   .education:not(:has(#full:target, .full-text :target)) :is(.full-text,.read-brief),
